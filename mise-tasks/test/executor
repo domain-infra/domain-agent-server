@@ -1,0 +1,4 @@
+#!/bin/sh
+#MISE description="Probe a disposable stock executor with --package PATH --disposable"
+set -eu
+exec uv run --locked --group dev python -IB tools/qualify_stock.py "$@"

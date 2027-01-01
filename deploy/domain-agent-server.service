@@ -1,0 +1,22 @@
+# Managed by Domain Agent Server
+[Unit]
+Description=Domain Agent Server controller
+After=network.target
+StartLimitIntervalSec=120s
+StartLimitBurst=4
+
+[Service]
+Type=exec
+WorkingDirectory=%h
+ExecStart=/usr/bin/python3 -IB %h/.local/lib/domain-agent-server/@REVISION@.pyz serve --home %h/.local/share/domain-agent-server
+UMask=0077
+NoNewPrivileges=yes
+Restart=on-failure
+RestartSec=5s
+KillMode=mixed
+TimeoutStopSec=infinity
+StandardOutput=null
+StandardError=null
+
+[Install]
+WantedBy=default.target

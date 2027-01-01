@@ -1,0 +1,4 @@
+#!/bin/sh
+#MISE description="Check quota isolation and replay in a disposable offline VM"
+set -eu
+exec uv run --locked --group dev python -IB tools/qualify_outcomes.py "$@"

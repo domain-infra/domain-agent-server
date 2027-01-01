@@ -1,0 +1,42 @@
+[Unit]
+Description=Authenticated notification to the assigned Codex user
+CollectMode=inactive-or-failed
+
+[Service]
+Type=exec
+User=domain-agent-notifications
+Group=domain-agent-notifications
+WorkingDirectory=/opt/domain-agent-notifications
+LoadCredential=installation.json:/etc/domain-agent-notifications/installation.json
+LoadCredential=controller:/etc/domain-agent-notifications/controller
+LoadCredential=receiver.pem:/etc/domain-agent-notifications/receiver.pem
+LoadCredential=receiver.key:/etc/domain-agent-notifications/receiver.key
+LoadCredential=sender.pem:/etc/domain-agent-notifications/sender.pem
+ExecStartPre=/usr/bin/sha256sum --check --strict --status SHA256SUMS
+ExecStart=/usr/bin/python3 -IB -c "import sys; sys.path.insert(0,'/opt/domain-agent-notifications/controller.pyz'); from domain_agent_server.notifications import main; main()"
+StandardInput=socket
+StandardOutput=null
+StandardError=null
+NoNewPrivileges=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET
+IPAddressDeny=any
+IPAddressAllow=127.0.0.1/32
+ProtectSystem=strict
+InaccessiblePaths=/etc/domain-agent-notifications -/etc/domain-notifications -/etc/domain-device-notifications
+ProtectHome=true
+PrivateDevices=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+LockPersonality=true
+UMask=0077
+LimitCORE=0
+MemoryMax=96M
+CPUQuota=50%
+TasksMax=8
+RuntimeMaxSec=10
+TimeoutStopSec=2

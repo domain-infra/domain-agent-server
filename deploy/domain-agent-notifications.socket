@@ -1,0 +1,11 @@
+[Unit]
+Description=Private Codex approval notification receiver
+
+[Socket]
+ListenStream=127.0.0.1:19446
+Accept=yes
+MaxConnections=8
+Backlog=16
+
+[Install]
+WantedBy=sockets.target

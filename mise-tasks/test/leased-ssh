@@ -1,0 +1,4 @@
+#!/bin/sh
+#MISE description="Verify scoped automatic review and leased SSH on the isolated owner"
+set -eu
+exec uv run --locked --group dev python -IB tools/qualify_ssh.py "$@"

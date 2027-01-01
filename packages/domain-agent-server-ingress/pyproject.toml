@@ -1,0 +1,13 @@
+[project]
+name = "domain-agent-server-ingress"
+version = "0.1.1"
+license = "MIT"
+license-files = ["LICENSE", "LICENSE.guard"]
+authors = [{ name = "Nash Spence and contributors" }]
+description = "Restricted Codex SSH client and stock package verification"
+requires-python = ">=3.12"
+dependencies = []
+
+[build-system]
+requires = ["uv_build==0.13.5"]
+build-backend = "uv_build"

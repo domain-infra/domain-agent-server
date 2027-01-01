@@ -1,0 +1,4 @@
+#!/bin/sh
+#MISE description="Exercise stock lease calls on the disposable System and repository owner"
+set -eu
+exec uv run --locked --group dev python -IB tools/qualify_leases.py "$@"

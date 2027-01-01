@@ -1,0 +1,4 @@
+#!/bin/sh
+#MISE description="Check streaming decisions against the independent synthetic baseline"
+set -eu
+exec uv run --locked --group dev python -I tools/compare_redactor.py

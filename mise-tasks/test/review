@@ -1,0 +1,4 @@
+#!/bin/sh
+#MISE description="Exercise automatic review with synthetic responses in the disposable System fixture"
+set -eu
+exec uv run --locked --group dev python -IB tools/qualify_review.py "$@"

@@ -1,0 +1,4 @@
+#!/bin/sh
+#MISE description="Back up a fenced controller and retain a private catalog"
+set -eu
+exec uv run --locked --group dev python -m tools.recovery backup "$@"

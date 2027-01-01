@@ -1,0 +1,4 @@
+#!/bin/sh
+#MISE description="Check live both app components with --target, --wheel, --system or select --component"
+set -eu
+exec uv run --locked --group dev python -m pytest tests/live --tb=short "$@"

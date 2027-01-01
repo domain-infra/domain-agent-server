@@ -1,0 +1,4 @@
+#!/bin/sh
+#MISE description="Exercise external thread execution in the disposable System fixture"
+set -eu
+exec uv run --locked --group dev python -IB tools/qualify_threads.py "$@"

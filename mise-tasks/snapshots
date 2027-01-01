@@ -1,0 +1,4 @@
+#!/bin/sh
+#MISE description="List operational snapshots for one controller"
+set -eu
+exec uv run --locked --group dev python -m tools.recovery snapshots "$@"

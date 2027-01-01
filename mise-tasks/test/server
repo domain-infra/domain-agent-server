@@ -1,0 +1,4 @@
+#!/bin/sh
+#MISE description="Check catalog, local refusal and startup twice with --package PATH --disposable"
+set -eu
+exec uv run --locked --group dev python -IB tools/qualify_server.py "$@"

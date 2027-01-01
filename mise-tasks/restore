@@ -1,0 +1,4 @@
+#!/bin/sh
+#MISE description="Stage a verified controller backup at its deployed revision"
+set -eu
+exec uv run --locked --group dev python -m tools.recovery restore "$@"

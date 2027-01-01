@@ -1,0 +1,4 @@
+#!/bin/sh
+#MISE description="Verify standalone controller and maintenance packages with --wheel"
+set -eu
+exec uv run --locked --group dev python -m pytest tests/package --tb=short "$@"

@@ -1,0 +1,72 @@
+[project]
+name = "domain-agent-server"
+version = "0.4.2"
+license = "MIT"
+license-files = ["LICENSE", "LICENSE.guard"]
+authors = [{ name = "Nash Spence and contributors" }]
+requires-python = ">=3.12"
+dependencies = [
+    "domain-agent-server-ingress==0.1.1",
+    "domain-config==0.2.4",
+    "domain-delegation==0.5.6",
+    "domain-notifications==0.2.6",
+    "websockets==16.0",
+]
+
+[build-system]
+requires = ["uv_build==0.13.5"]
+build-backend = "uv_build"
+
+[dependency-groups]
+administration = ["domain-agent-server-administration==0.1.2"]
+maintenance = ["domain-agent-server-maintenance==0.2.1"]
+dev = [
+    {include-group = "maintenance"},
+    {include-group = "administration"},
+    "domain-approvals==0.2.3",
+    "domain-archive==0.1.4",
+    "domain-delegation[grantor]==0.5.6",
+    "domain-devtools==0.4.2",
+    "domain-records==0.1.3",
+    "domain-recovery==0.1.6",
+    "pytest>=8.4,<10",
+    "ruff>=0.12,<1",
+]
+
+[tool.pytest.ini_options]
+addopts = "--strict-config --strict-markers -ra"
+testpaths = ["tests/source"]
+
+[tool.ruff]
+src = ["src", ".", "packages/*/src"]
+line-length = 99
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "RUF"]
+ignore = ["E501"]
+
+[tool.uv.sources]
+domain-agent-server-administration = { path = "packages/domain-agent-server-administration" }
+domain-agent-server-ingress = { path = "packages/domain-agent-server-ingress" }
+domain-agent-server-maintenance = { path = "packages/domain-agent-server-maintenance" }
+domain-approvals = { path = ".local/tooling/domain_approvals-0.2.3-py3-none-any.whl" }
+domain-archive = { path = ".local/tooling/domain_archive-0.1.4-py3-none-any.whl" }
+domain-config = { path = ".local/tooling/domain_config-0.2.4-py3-none-any.whl" }
+domain-delegation = { path = ".local/tooling/domain_delegation-0.5.6-py3-none-any.whl" }
+domain-devtools = { path = ".local/tooling/domain_devtools-0.4.2-py3-none-any.whl" }
+domain-notifications = { path = ".local/tooling/domain_notifications-0.2.6-py3-none-any.whl" }
+domain-records = { path = ".local/tooling/domain_records-0.1.3-py3-none-any.whl" }
+domain-recovery = { path = ".local/tooling/domain_recovery-0.1.6-py3-none-any.whl" }
+
+[tool.pyright]
+executionEnvironments = [
+    {root="packages/domain-agent-server-administration", extraPaths=["packages/domain-agent-server-administration/src"]},
+    {root="packages/domain-agent-server-ingress", extraPaths=["packages/domain-agent-server-ingress/src"]},
+    {root="packages/domain-agent-server-maintenance", extraPaths=["packages/domain-agent-server-maintenance/src"]},
+    {root=".", extraPaths=["src"]},
+]
+typeCheckingMode = "strict"
+pythonVersion = "3.12"
+venvPath = "."
+venv = ".venv"

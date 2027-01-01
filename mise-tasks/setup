@@ -1,0 +1,5 @@
+#!/bin/sh
+#MISE description="Prepare the locked administrative environment"
+set -eu
+# Rebuild non-editable local distributions after source-only changes, even at the same version.
+exec uv sync --locked --group dev --reinstall-package domain-agent-server-administration --reinstall-package domain-agent-server-ingress --reinstall-package domain-agent-server-maintenance

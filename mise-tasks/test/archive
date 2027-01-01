@@ -1,0 +1,4 @@
+#!/bin/sh
+#MISE description="Create a synthetic thread archive in a disposable offline KVM guest"
+set -eu
+exec uv run --locked --group dev python -IB tools/qualify_archive.py "$@"
