@@ -27,3 +27,14 @@ Run `mise run test:redactor` using the synthetic baseline. Additional integratio
 tests require an isolated disposable system and the separately obtained stock
 software described in [the runtime guide](docs/runtime.md). Keep the stock
 distribution out of this source tree.
+
+## Hosted checks
+
+GitHub Actions runs the [CI workflow](.github/workflows/ci.yml) on pull requests,
+updates to `main` and manual runs. It builds the pinned shared packages and
+runs `mise run ci` on a clean Linux runner. The locked install verifies the wheel
+hashes. Update the Tooling revision in the workflow and this guide together
+with the dependency pins and lock when adopting a new release.
+The same job checks the redactor baseline and standalone packages using
+the WebSockets wheel selected and verified against the lock.
+Keep deployments and system qualification separate from these checks.
