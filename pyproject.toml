@@ -1,6 +1,6 @@
 [project]
 name = "domain-agent-server"
-version = "0.4.2"
+version = "0.4.3"
 license = "MIT"
 license-files = ["LICENSE", "LICENSE.guard"]
 authors = [{ name = "Nash Spence and contributors" }]
@@ -8,7 +8,7 @@ requires-python = ">=3.12"
 dependencies = [
     "domain-agent-server-ingress==0.1.1",
     "domain-config==0.2.4",
-    "domain-delegation==0.5.6",
+    "domain-delegation==0.5.7",
     "domain-notifications==0.2.6",
     "websockets==16.0",
 ]
@@ -25,7 +25,7 @@ dev = [
     {include-group = "administration"},
     "domain-approvals==0.2.3",
     "domain-archive==0.1.4",
-    "domain-delegation[grantor]==0.5.6",
+    "domain-delegation[grantor]==0.5.7",
     "domain-devtools==0.4.2",
     "domain-records==0.1.3",
     "domain-recovery==0.1.6",
@@ -53,7 +53,7 @@ domain-agent-server-maintenance = { path = "packages/domain-agent-server-mainten
 domain-approvals = { path = ".local/tooling/domain_approvals-0.2.3-py3-none-any.whl" }
 domain-archive = { path = ".local/tooling/domain_archive-0.1.4-py3-none-any.whl" }
 domain-config = { path = ".local/tooling/domain_config-0.2.4-py3-none-any.whl" }
-domain-delegation = { path = ".local/tooling/domain_delegation-0.5.6-py3-none-any.whl" }
+domain-delegation = { path = ".local/tooling/domain_delegation-0.5.7-py3-none-any.whl" }
 domain-devtools = { path = ".local/tooling/domain_devtools-0.4.2-py3-none-any.whl" }
 domain-notifications = { path = ".local/tooling/domain_notifications-0.2.6-py3-none-any.whl" }
 domain-records = { path = ".local/tooling/domain_records-0.1.3-py3-none-any.whl" }
